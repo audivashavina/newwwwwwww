@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumella – Dashboard Admin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN ADMIN -->
+<main id="login" class="login">
+  <form id="fLogin" class="panel">
+    <h1 class="brand">Crumella</h1>
+    <p class="muted">Masuk sebagai Admin / Penjual</p>
+    <input class="in" id="lu" placeholder="Username" autocomplete="username" required>
+    <input class="in" id="lp" type="password" placeholder="Password" autocomplete="current-password" required>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn">Log In</button>
+    <p class="muted small">Demo: <b>admin</b> / <b>admin123</b></p>
+  </form>
+</main>
+
+<!-- DASHBOARD -->
+<div id="app" hidden>
+  <header class="top">
+    <span class="brand">Crumella</span>
+    <button class="link" id="logout">Logout</button>
+  </header>
+
+  <main class="wrap">
+    <h1>Dashboard Admin / Penjual</h1>
+
+    <section class="stats" aria-label="Ringkasan">
+      <div class="stat"><span>Pesanan baru</span><b id="sNew">0</b></div>
+      <div class="stat"><span>Total produk</span><b id="sProd">0</b></div>
+      <div class="stat"><span>Pendapatan hari ini</span><b id="sRev">Rp 0</b></div>
+      <div class="stat"><span>Pembeli</span><b id="sBuy">0</b></div>
+    </section>
+
+    <div class="cols">
+      <section>
+        <div class="row"><h2>Kelola produk</h2>
+          <input class="in sm" id="qProd" type="search" placeholder="Cari produk" aria-label="Cari produk"></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Aksi</th></tr></thead>
+          <tbody id="tProd"></tbody>
+        </table></div>
+      </section>
+
+      <section>
+        <h2 id="fTitle">Tambah produk</h2>
+        <form id="fProd" class="panel">
+          <input class="in" id="pn" placeholder="Nama produk" required maxlength="60">
+          <select class="in" id="pc" aria-label="Kategori"></select>
+          <input class="in" id="pp" type="number" min="1000" step="500" placeholder="Harga (Rp)" required>
+          <input class="in" id="pi" placeholder="Path gambar (opsional), mis. images/image-05.png">
+          <textarea class="in" id="pd" rows="3" placeholder="Deskripsi" maxlength="300"></textarea>
+          <button class="btn" id="pSave">Simpan produk</button>
+          <button class="btn ghost" type="button" id="pCancel" hidden>Batal edit</button>
+        </form>
+      </section>
+    </div>
+
+    <section>
+      <h2>Pesanan masuk</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>ID</th><th>Pembeli</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody id="tOrd"></tbody>
+      </table></div>
+      <button class="btn" id="upd" style="margin-top:16px">Update status</button>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="admin.js"></script>
+</body>
+</html>
